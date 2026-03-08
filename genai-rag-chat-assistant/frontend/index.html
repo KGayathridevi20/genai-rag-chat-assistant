@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>GenAI Chat Assistant</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+padding:30px;
+}
+
+#chat{
+width:600px;
+height:400px;
+border:1px solid #ccc;
+background:white;
+overflow-y:scroll;
+padding:10px;
+margin-bottom:10px;
+}
+
+input{
+width:480px;
+padding:10px;
+}
+
+button{
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>GenAI Chat Assistant</h2>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Ask something">
+<button onclick="send()">Send</button>
+
+<script>
+
+const sessionId = localStorage.sessionId || Date.now()
+localStorage.sessionId = sessionId
+
+async function send(){
+
+const msg = document.getElementById("msg").value
+
+const res = await fetch("http://localhost:5000/api/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+sessionId:sessionId,
+message:msg
+})
+
+})
+
+const data = await res.json()
+
+document.getElementById("chat").innerHTML +=
+`<p><b>You:</b> ${msg}</p>
+<p><b>AI:</b> ${data.reply}</p>`
+
+}
+
+</script>
+
+</body>
+
+</html>

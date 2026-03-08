@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Reset Password",
+    "content": "Users can reset their password from Settings > Security. Click Reset Password and follow the verification steps."
+  },
+  {
+    "title": "Change Email",
+    "content": "Users can change their email from Settings > Account Information."
+  },
+  {
+    "title": "Delete Account",
+    "content": "To delete your account permanently go to Settings > Privacy and click Delete Account."
+  },
+  {
+    "title": "Two Factor Authentication",
+    "content": "Two factor authentication can be enabled from Settings > Security for additional protection."
+  },
+  {
+    "title": "Update Profile",
+    "content": "Users can update their name and profile picture from the profile page."
+  },
+  {
+    "title": "Contact Support",
+    "content": "Users can contact support from Help Center by clicking Contact Support."
+  }
+]

@@ -1,0 +1,25 @@
+def build_prompt(question, context, history):
+
+    context_text = "\n".join([c[1] for c in context])
+    history_text = "\n".join(history)
+
+    prompt = f"""
+You are a helpful AI assistant.
+
+Answer ONLY using the provided context.
+If the answer is not in the context say:
+"I don't have enough information."
+
+Context:
+{context_text}
+
+Conversation History:
+{history_text}
+
+Question:
+{question}
+
+Answer:
+"""
+
+    return prompt
